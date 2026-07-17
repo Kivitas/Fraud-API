@@ -291,9 +291,9 @@ function App() {
               <dt>Training Data Volume</dt>
               <dd>1.2 Million Records</dd>
               <dt>Datasets Merged</dt>
-              <dd>FinCEN SARs (2018-2022), SWIFT Synthetic Ledger, OFAC Sanctions DB</dd>
+              <dd>31 Datasets (inc. FinCEN SARs, SWIFT, OFAC)</dd>
               <dt>Total Compute Time</dt>
-              <dd>160 Hours</dd>
+              <dd>160+ Hours</dd>
               <dt>Hardware Configuration</dt>
               <dd>4x RTX 4070 (48GB Total VRAM)</dd>
               <dt>Training Epochs</dt>
