@@ -164,7 +164,7 @@ function App() {
           <div className="summary-cards">
             <div className="glass-panel card highlight">
               <h3>Capital Processed</h3>
-              <div className="value">${summary.totalValue.toLocaleString(undefined, {maximumFractionDigits: 0})}</div>
+              <div className="value">{summary.totalValue.toLocaleString(undefined, {maximumFractionDigits: 0})} Units</div>
             </div>
             <div className="glass-panel card">
               <h3>Critical Flags</h3>
@@ -214,7 +214,7 @@ function App() {
                     <td style={{ fontFamily: 'monospace', fontSize: '0.9em', letterSpacing: '0.05em' }}>{tx.tx_hash.substring(0, 10)}...</td>
                     <td style={{ fontFamily: 'monospace', fontSize: '0.9em' }}>{tx.from.substring(0, 10)}...</td>
                     <td style={{ fontFamily: 'monospace', fontSize: '0.9em' }}>{tx.to.substring(0, 10)}...</td>
-                    <td style={{ fontWeight: 500 }}>${tx.value.toLocaleString(undefined, {maximumFractionDigits: 2})}</td>
+                    <td style={{ fontWeight: 500 }}>{tx.value.toLocaleString(undefined, {maximumFractionDigits: 2})} {tx.token}</td>
                     <td>{tx.token}</td>
                     <td style={{ textTransform: 'capitalize' }}>{tx.interaction}</td>
                   </tr>
@@ -334,8 +334,8 @@ function App() {
               <dd>{selectedTx.from}</dd>
               <dt>Destination (To)</dt>
               <dd>{selectedTx.to}</dd>
-              <dt>Amount (USD)</dt>
-              <dd>${selectedTx.value.toLocaleString(undefined, {maximumFractionDigits: 2})}</dd>
+              <dt>Amount</dt>
+              <dd>{selectedTx.value.toLocaleString(undefined, {maximumFractionDigits: 2})} {selectedTx.token}</dd>
               <dt>Asset</dt>
               <dd>{selectedTx.token}</dd>
               <dt>Mechanism</dt>
@@ -344,6 +344,11 @@ function App() {
           </div>
         </div>
       )}
+      {/* Privacy Policy Footer */}
+      <footer style={{ textAlign: 'center', padding: '2rem 1rem', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
+        <p><strong>Privacy Policy:</strong> This application runs 100% locally in your browser (Client-Side). No third parties are collecting your data.</p>
+        <p>Any ledger data you upload is processed in your device's memory and is never accessed by, transmitted to, or saved on our servers.</p>
+      </footer>
     </div>
   );
 }
