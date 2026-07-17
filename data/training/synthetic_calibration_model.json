@@ -1,0 +1,63 @@
+{
+  "model_version": "synthetic-calibrator-v1.0.0",
+  "trained_at": "2026-07-17T10:09:40.634976+00:00",
+  "sample_count": 100000,
+  "epochs": 200000,
+  "learning_rate": 0.015,
+  "feature_names": [
+    "base_risk_score",
+    "confidence_score",
+    "mixer_interaction_count",
+    "bridge_interaction_count",
+    "sanctioned_exposure_count",
+    "repeated_amount_ratio",
+    "fan_out_ratio",
+    "fan_in_ratio",
+    "high_risk_volume_ratio",
+    "round_trip_counterparty_ratio",
+    "average_path_complexity",
+    "pattern_count",
+    "obfuscation_score",
+    "behavioral_score",
+    "direct_score",
+    "network_score",
+    "compliance_score",
+    "coverage_score",
+    "label_quality_score"
+  ],
+  "weights": {
+    "base_risk_score": -0.14899452,
+    "confidence_score": -0.48794417,
+    "mixer_interaction_count": 0.0,
+    "bridge_interaction_count": 0.01998572,
+    "sanctioned_exposure_count": 0.0,
+    "repeated_amount_ratio": 0.0,
+    "fan_out_ratio": 0.00460985,
+    "fan_in_ratio": 0.0,
+    "high_risk_volume_ratio": 0.0,
+    "round_trip_counterparty_ratio": 0.0,
+    "average_path_complexity": 0.80551124,
+    "pattern_count": 0.0,
+    "obfuscation_score": 0.0328447,
+    "behavioral_score": -0.21217013,
+    "direct_score": 0.01778216,
+    "network_score": -0.06271936,
+    "compliance_score": -0.25483529,
+    "coverage_score": -0.60199381,
+    "label_quality_score": 0.0
+  },
+  "bias": -1.0945342,
+  "score_shift_cap": 18.0,
+  "training_metrics": {
+    "sample_count": 100000,
+    "exact_level_accuracy": 0.9611,
+    "within_band_accuracy": 0.9611,
+    "mean_absolute_score_error": 1.9715,
+    "precision_high_risk": 0.0,
+    "recall_high_risk": 0.0
+  },
+  "notes": [
+    "Model trained on synthetic phantom data only.",
+    "Use as a calibration layer above deterministic rules, not as a replacement for real-world labeling."
+  ]
+}

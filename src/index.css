@@ -1,0 +1,431 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lora:wght@400;500;600&display=swap');
+
+:root {
+  --bg-color: #fcfbf9; /* Soft Ivory */
+  --surface-color: #ffffff;
+  --border-color: #e5e0d8; /* Subtle warm grey */
+  --border-accent: #c2b280; /* Muted Gold */
+  
+  --text-primary: #1a1e1c; /* Almost black / deep charcoal */
+  --text-secondary: #5e635c; /* Sophisticated grey */
+  
+  --accent-color: #0d2818; /* Deep Forest Green / British Racing Green */
+  --accent-hover: #163d25;
+  --accent-gold: #b39b59; /* Classic Gold */
+  
+  /* Refined Risk Colors */
+  --risk-critical-bg: #faeaea;
+  --risk-critical-text: #7a1f1f; /* Deep Burgundy */
+  --risk-critical-border: #d4a3a3;
+  
+  --risk-high-bg: #fcf1e8;
+  --risk-high-text: #964f19; /* Burnt Sienna */
+  --risk-high-border: #e3bc9f;
+  
+  --risk-medium-bg: #fcf9eb;
+  --risk-medium-text: #8c7320; /* Antique Bronze */
+  --risk-medium-border: #dcd3b6;
+  
+  --risk-low-bg: #eef2ed;
+  --risk-low-text: #2f523c; /* Hunter Green */
+  --risk-low-border: #b8c9be;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Lora', serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  /* Very subtle paper texture effect can go here, but a clean ivory is usually enough */
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.glass-panel {
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 4px; /* Sharp, classic corners */
+  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.04);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--accent-color);
+  color: #ffffff;
+  border: 1px solid var(--accent-color);
+  padding: 0.75rem 2rem;
+  font-family: 'Lora', serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: var(--surface-color);
+  color: var(--accent-color);
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 4rem 2rem;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 4rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid var(--border-color);
+  position: relative;
+}
+
+.header::after {
+  content: '';
+  position: absolute;
+  bottom: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 5px;
+  background-color: var(--accent-gold);
+}
+
+.header h1 {
+  font-size: 3rem;
+  color: var(--accent-color);
+  margin-bottom: 0.5rem;
+}
+
+.header p {
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+  font-style: italic;
+}
+
+/* Uploader UI */
+.uploader {
+  padding: 5rem 3rem;
+  text-align: center;
+  border: 1px dashed var(--border-accent);
+  background: #fdfdfc;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+.uploader:hover, .uploader.drag-active {
+  border: 1px solid var(--accent-gold);
+  background: var(--surface-color);
+  box-shadow: 0 15px 35px -15px rgba(179, 155, 89, 0.15);
+}
+
+.uploader-icon {
+  width: 40px;
+  height: 40px;
+  color: var(--accent-gold);
+  margin-bottom: 1.5rem;
+}
+
+.uploader h2 {
+  font-size: 1.75rem;
+  color: var(--accent-color);
+  margin-bottom: 0.5rem;
+}
+
+/* Scanning Animation */
+.scanner-container {
+  padding: 6rem 2rem;
+  text-align: center;
+  border: 1px solid var(--border-color);
+  background: var(--surface-color);
+}
+
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 2px solid var(--border-color);
+  border-top-color: var(--accent-gold);
+  border-radius: 50%;
+  margin: 0 auto 2rem;
+  animation: spin 1.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.scanner-container h2 {
+  font-size: 1.75rem;
+  color: var(--accent-color);
+}
+
+/* Results Table */
+.table-container {
+  overflow-x: auto;
+  margin-top: 3rem;
+  border: 1px solid var(--border-color);
+  background: var(--surface-color);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th {
+  background: var(--bg-color);
+  padding: 1.25rem 1rem;
+  font-family: 'Lora', serif;
+  font-weight: 600;
+  color: var(--accent-color);
+  border-bottom: 2px solid var(--border-color);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+td {
+  padding: 1.25rem 1rem;
+  border-bottom: 1px solid var(--border-color);
+  white-space: nowrap;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
+
+tbody tr {
+  transition: background-color 0.3s ease;
+}
+
+tbody tr:hover {
+  background: var(--bg-color);
+  cursor: pointer;
+}
+
+/* Risk Badges and Rows */
+.badge {
+  padding: 0.25rem 1rem;
+  border-radius: 2px; /* Sharp */
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: inline-block;
+  font-family: 'Lora', serif;
+}
+
+.risk-CRITICAL {
+  background: var(--risk-critical-bg);
+  color: var(--risk-critical-text);
+  border: 1px solid var(--risk-critical-border);
+}
+
+.risk-HIGH {
+  background: var(--risk-high-bg);
+  color: var(--risk-high-text);
+  border: 1px solid var(--risk-high-border);
+}
+
+.risk-MEDIUM {
+  background: var(--risk-medium-bg);
+  color: var(--risk-medium-text);
+  border: 1px solid var(--risk-medium-border);
+}
+
+.risk-LOW {
+  background: var(--risk-low-bg);
+  color: var(--risk-low-text);
+  border: 1px solid var(--risk-low-border);
+}
+
+/* Elegant Row Highlighting */
+tr.row-CRITICAL {
+  background: linear-gradient(to right, rgba(122, 31, 31, 0.04), transparent);
+  border-left: 3px solid var(--risk-critical-text);
+}
+tr.row-HIGH {
+  background: linear-gradient(to right, rgba(150, 79, 25, 0.03), transparent);
+  border-left: 3px solid var(--risk-high-text);
+}
+
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  margin-bottom: 1rem;
+}
+
+.card {
+  padding: 2rem;
+  text-align: center;
+  position: relative;
+}
+
+.card::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background-color: var(--border-color);
+}
+
+.card.highlight::after {
+  background-color: var(--accent-gold);
+}
+
+.card h3 {
+  color: var(--text-secondary);
+  font-family: 'Lora', serif;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.75rem;
+}
+
+.card .value {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  color: var(--accent-color);
+}
+
+.fade-in {
+  animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Modals */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(13, 40, 24, 0.4);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.modal-content {
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  padding: 3rem;
+  max-width: 600px;
+  width: 90%;
+  border-radius: 4px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  position: relative;
+  animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-close {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: color 0.2s;
+}
+
+.modal-close:hover {
+  color: var(--text-primary);
+}
+
+.modal-content h2 {
+  color: var(--accent-color);
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* Modal details list */
+.details-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1rem 2rem;
+  margin-top: 1.5rem;
+}
+
+.details-grid dt {
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+  padding-top: 0.5rem;
+}
+
+.details-grid dd {
+  color: var(--text-primary);
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  padding-top: 0.25rem;
+  border-bottom: 1px dashed var(--border-color);
+  padding-bottom: 0.5rem;
+  word-break: break-all;
+}
+
+/* Info Button */
+.info-btn {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--accent-gold);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-style: italic;
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.info-btn:hover {
+  border-color: var(--accent-gold);
+  background: rgba(179, 155, 89, 0.1);
+}
