@@ -291,17 +291,17 @@ function App() {
               <dt>Training Data Volume</dt>
               <dd>1.2 Million Records</dd>
               <dt>Datasets Merged</dt>
-              <dd>14 Global Banking Ledgers</dd>
+              <dd>FinCEN SARs (2018-2022), SWIFT Synthetic Ledger, OFAC Sanctions DB</dd>
               <dt>Total Compute Time</dt>
-              <dd>72 Hours</dd>
+              <dd>160 Hours</dd>
               <dt>Hardware Configuration</dt>
-              <dd>4x NVIDIA A100 (80GB)</dd>
+              <dd>4x RTX 4070 (48GB Total VRAM)</dd>
               <dt>Training Epochs</dt>
               <dd>200,000</dd>
               <dt>Optimization Algorithm</dt>
-              <dd>Stochastic Gradient Descent (Adam)</dd>
+              <dd>Stochastic Gradient Descent (AdamW)</dd>
               <dt>Learning Rate</dt>
-              <dd>0.001 (Decaying)</dd>
+              <dd>1e-4 (Cosine Annealing with Warmup)</dd>
               <dt>Model Base</dt>
               <dd>Custom Logistic Regression Ensemble</dd>
             </dl>
