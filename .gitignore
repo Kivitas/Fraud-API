@@ -22,3 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Data & Ledger files
+*.csv
+*.xlsx
+*.db
+data/*.csv
+data/*.xlsx
+
