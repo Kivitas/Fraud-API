@@ -289,7 +289,7 @@ function App() {
             </button>
             <h2>Model Architecture & Training</h2>
             <p style={{ color: 'var(--text-secondary)', marginBottom: '1.5rem' }}>
-              The underlying compliance heuristic model has been extensively trained to minimize false positives in high-net-worth transactional flows.
+              The underlying deep learning compliance model has been extensively trained to minimize false positives in high-net-worth transactional flows.
             </p>
             <dl className="details-grid">
               <dt>Training Data Volume</dt>
@@ -307,7 +307,7 @@ function App() {
               <dt>Learning Rate</dt>
               <dd>1e-4 (Cosine Annealing with Warmup)</dd>
               <dt>Model Base</dt>
-              <dd>Custom Logistic Regression Ensemble</dd>
+              <dd>Temporal Graph Neural Network (T-GNN)</dd>
             </dl>
           </div>
         </div>
