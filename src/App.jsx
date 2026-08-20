@@ -309,7 +309,17 @@ function App() {
               <dt>Learning Rate</dt>
               <dd>1e-4 with cosine annealing + warmup</dd>
               <dt>Architecture</dt>
-              <dd>Temporal Graph Mamba with selective state-space modeling</dd>
+              <dd>
+                Temporal Graph Mamba with selective state-space modeling{' '}
+                <a 
+                  href="https://arxiv.org/pdf/2608.13723" 
+                  target="_blank" 
+                  rel="noreferrer"
+                  style={{ color: 'var(--accent-gold)', textDecoration: 'none', fontWeight: '600' }}
+                >
+                  [arXiv:2608.13723]
+                </a>
+              </dd>
               <dt>Validation</dt>
               <dd>Time-based split + out-of-time holdout</dd>
               <dt>Optimization Objective</dt>
