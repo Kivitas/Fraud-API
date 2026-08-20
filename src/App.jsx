@@ -318,7 +318,7 @@ function App() {
             <div style={{ marginTop: '1.75rem', paddingTop: '1.25rem', borderTop: '1px solid var(--border-color)', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
               <h4 style={{ fontFamily: 'Playfair Display, serif', color: 'var(--accent-color)', marginBottom: '0.5rem', fontSize: '0.95rem' }}>Architectural Foundation &amp; Research Citation</h4>
               <p style={{ lineHeight: '1.5', marginBottom: '0.75rem' }}>
-                The <strong>Temporal Graph Mamba</strong> selective state-space architecture utilized in Aegis Vertex was made possible by foundational breakthroughs in spatial-temporal graph modeling introduced in:
+                The <strong>Temporal Graph Mamba</strong> architecture represents a novel, cutting-edge state-space modeling paradigm that bypasses traditional Transformer attention bottlenecks. This next-generation methodology was made possible by recent foundational research breakthroughs in spatial-temporal graph modeling established in:
               </p>
               <a 
                 href="https://arxiv.org/pdf/2608.13723" 
