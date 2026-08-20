@@ -315,6 +315,20 @@ function App() {
               <dt>Optimization Objective</dt>
               <dd>Precision-focused optimization for false-positive reduction at target recall</dd>
             </dl>
+            <div style={{ marginTop: '1.75rem', paddingTop: '1.25rem', borderTop: '1px solid var(--border-color)', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
+              <h4 style={{ fontFamily: 'Playfair Display, serif', color: 'var(--accent-color)', marginBottom: '0.5rem', fontSize: '0.95rem' }}>Architectural Foundation &amp; Research Citation</h4>
+              <p style={{ lineHeight: '1.5', marginBottom: '0.75rem' }}>
+                The <strong>Temporal Graph Mamba</strong> selective state-space architecture utilized in Aegis Vertex was made possible by foundational breakthroughs in spatial-temporal graph modeling introduced in:
+              </p>
+              <a 
+                href="https://arxiv.org/pdf/2608.13723" 
+                target="_blank" 
+                rel="noreferrer"
+                style={{ color: 'var(--accent-gold)', textDecoration: 'none', fontWeight: '500', display: 'inline-block', lineHeight: '1.4' }}
+              >
+                📄 Graph-MambaNav: Spatial-Temporal Graph Mamba Leveraging Object-Relation Knowledge for Object-Goal Navigation (arXiv:2608.13723)
+              </a>
+            </div>
           </div>
         </div>
       )}
