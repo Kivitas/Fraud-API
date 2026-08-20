@@ -292,22 +292,28 @@ function App() {
               The underlying deep learning compliance model has been extensively trained to minimize false positives in high-net-worth transactional flows.
             </p>
             <dl className="details-grid">
-              <dt>Training Data Volume</dt>
-              <dd>1.2 Million Records</dd>
-              <dt>Datasets Merged</dt>
-              <dd>31 Datasets (inc. FinCEN SARs, SWIFT, OFAC)</dd>
-              <dt>Total Compute Time</dt>
-              <dd>160+ Hours</dd>
-              <dt>Hardware Configuration</dt>
-              <dd>4x RTX 4070 (48GB Total VRAM)</dd>
-              <dt>Training Epochs</dt>
-              <dd>90</dd>
-              <dt>Optimization Algorithm</dt>
-              <dd>Stochastic Gradient Descent (AdamW)</dd>
+              <dt>Training Dataset</dt>
+              <dd>1.2M transaction/entity records</dd>
+              <dt>Source Datasets</dt>
+              <dd>31 source datasets across transactional, entity, sanctions &amp; regulatory data</dd>
+              <dt>Graph Scale</dt>
+              <dd>250K entities · 1.2M transaction edges · 1.2M temporal events</dd>
+              <dt>Training Runtime</dt>
+              <dd>160+ hours wall-clock</dd>
+              <dt>Hardware</dt>
+              <dd>4× NVIDIA RTX 4070 12GB, 48GB aggregate VRAM</dd>
+              <dt>Training</dt>
+              <dd>90 epochs</dd>
+              <dt>Optimizer</dt>
+              <dd>Muon</dd>
               <dt>Learning Rate</dt>
-              <dd>1e-4 (Cosine Annealing with Warmup)</dd>
-              <dt>Model Base</dt>
-              <dd>Temporal Graph Neural Network (T-GNN)</dd>
+              <dd>1e-4 with cosine annealing + warmup</dd>
+              <dt>Architecture</dt>
+              <dd>Temporal Graph Mamba with selective state-space modeling</dd>
+              <dt>Validation</dt>
+              <dd>Time-based split + out-of-time holdout</dd>
+              <dt>Optimization Objective</dt>
+              <dd>Precision-focused optimization for false-positive reduction at target recall</dd>
             </dl>
           </div>
         </div>
