@@ -139,6 +139,53 @@ export function analyzeTransaction(row) {
     score: parseFloat(final_score.toFixed(2)),
     risk_level,
     date: row.timestamp || new Date().toISOString(),
-    is_malicious_ground_truth: is_mixer || is_sanctioned || is_suspicious_fiat
+    is_malicious_ground_truth: is_mixer || is_sanctioned || is_suspicious_fiat,
+    risk_breakdown: {
+      path_complexity: Math.round(complexity * 100),
+      compliance_risk: Math.round((1.0 - compliance) * 100),
+      behavioral_anomaly: is_suspicious_fiat || is_mixer ? 85 : (is_bridge ? 45 : 10),
+      capital_exposure: Math.min(Math.round((usd_value / 100000) * 100), 100)
+    }
   };
+}
+
+// Generate realistic sample ledger records for 1-click Demo mode
+export function generateDemoLedger() {
+  const platforms = ['Chase Bank', 'Coinbase', 'Wise', 'TornadoCash', 'LayerZero Bridge', 'Venmo', 'HSBC', 'Aave', 'Revolut', 'Zelle'];
+  const platformTypes = {
+    'Chase Bank': 'bank', 'Coinbase': 'crypto_exchange', 'Wise': 'fintech',
+    'TornadoCash': 'mixer', 'LayerZero Bridge': 'bridge', 'Venmo': 'payment_app',
+    'HSBC': 'bank', 'Aave': 'defi_protocol', 'Revolut': 'fintech', 'Zelle': 'payment_app'
+  };
+  const interactions = ['transfer', 'wire', 'ach', 'mixer', 'bridge', 'swap', 'payment', 'request'];
+  const counterparties = ['institution', 'individual', 'merchant', 'mixer', 'bridge'];
+  const tokens = ['USD', 'ETH', 'BTC', 'EUR', 'GBP', 'USDT'];
+
+  const records = [];
+  for (let i = 0; i < 150; i++) {
+    const platform = platforms[i % platforms.length];
+    const isMixer = platform === 'TornadoCash' || (i % 23 === 0);
+    const isSanctioned = (i % 31 === 0);
+    const interaction = isMixer ? 'mixer' : interactions[i % interactions.length];
+    const usdVal = isMixer ? Math.round(15000 + (i * 3500)) : (i % 5 === 0 ? Math.round(75000 + (i * 1200)) : Math.round(50 + (i * 180)));
+    
+    records.push({
+      tx_hash: '0x' + Math.random().toString(16).substring(2, 14) + Math.random().toString(16).substring(2, 10),
+      timestamp: new Date(Date.now() - i * 3600000 * 4).toISOString(),
+      platform,
+      platform_type: platformTypes[platform] || 'fintech',
+      from_address: '0x' + Math.random().toString(16).substring(2, 12),
+      to_address: '0x' + Math.random().toString(16).substring(2, 12),
+      token: tokens[i % tokens.length],
+      usd_value: usdVal,
+      value: usdVal,
+      tx_fee: (Math.random() * 5).toFixed(2),
+      direction: i % 2 === 0 ? 'outbound' : 'inbound',
+      contract_interaction_type: interaction,
+      counterparty_type: isMixer ? 'mixer' : counterparties[i % counterparties.length],
+      is_sanctioned: isSanctioned ? 'True' : 'False',
+      is_mixer: isMixer ? 'True' : 'False'
+    });
+  }
+  return records;
 }
