@@ -12,23 +12,39 @@ import {
   ChevronLeft, 
   ChevronRight, 
   Play, 
-  ShieldAlert 
+  ShieldAlert,
+  Sliders,
+  ArrowRight,
+  Filter,
+  Layers,
+  AlertTriangle
 } from 'lucide-react';
-import { analyzeTransaction, generateDemoLedger } from './lib/analyzer';
+import { analyzeLedger, generateDemoLedger, getCalibratedThresholds } from './lib/analyzer';
 
 function App() {
   const [appState, setAppState] = useState('UPLOAD'); // UPLOAD, SCANNING, RESULTS
+  const [rawRecords, setRawRecords] = useState([]);
   const [results, setResults] = useState([]);
   const [summary, setSummary] = useState(null);
+  const [typologyBreakdown, setTypologyBreakdown] = useState({});
   const [showInfoModal, setShowInfoModal] = useState(false);
   const [showModelDetailsModal, setShowModelDetailsModal] = useState(false);
   const [selectedTx, setSelectedTx] = useState(null);
 
-  // Search, Filter & Pagination State
+  // Search, Filtering, Typology & Pagination State
   const [searchQuery, setSearchQuery] = useState('');
   const [riskFilter, setRiskFilter] = useState('ALL');
+  const [typologyFilter, setTypologyFilter] = useState('ALL');
   const [currentPage, setCurrentPage] = useState(1);
   const PAGE_SIZE = 50;
+
+  // Detection Sensitivity Tuning: STRICT (1.25x), BALANCED (1.0x), PERMISSIVE (0.85x)
+  const [sensitivityMode, setSensitivityMode] = useState('BALANCED');
+  const sensitivityMultiplier = useMemo(() => {
+    if (sensitivityMode === 'STRICT') return 1.25;
+    if (sensitivityMode === 'PERMISSIVE') return 0.85;
+    return 1.0;
+  }, [sensitivityMode]);
 
   const handleFileUpload = (file) => {
     setAppState('SCANNING');
@@ -63,50 +79,69 @@ function App() {
     processData(demoData);
   };
 
+  const runAnalysis = useCallback((records, multiplier) => {
+    const { analyzedData, typologyCounts, thresholds } = analyzeLedger(records, { sensitivity: multiplier });
+
+    const sum = {
+      total: analyzedData.length,
+      critical: 0,
+      high: 0,
+      medium: 0,
+      low: 0,
+      totalValue: 0,
+      tp: 0,
+      fp: 0,
+      fn: 0,
+      tn: 0,
+      thresholds
+    };
+
+    analyzedData.forEach(tx => {
+      sum[tx.risk_level.toLowerCase()]++;
+      sum.totalValue += tx.value;
+
+      const predictedHigh = tx.risk_level === 'CRITICAL' || tx.risk_level === 'HIGH';
+      const actualHigh = tx.is_malicious_ground_truth;
+      
+      if (predictedHigh && actualHigh) sum.tp++;
+      else if (predictedHigh && !actualHigh) sum.fp++;
+      else if (!predictedHigh && actualHigh) sum.fn++;
+      else sum.tn++;
+    });
+
+    sum.accuracy = sum.total ? ((sum.tp + sum.tn) / sum.total) * 100 : 0;
+    sum.precision = sum.tp + sum.fp > 0 ? (sum.tp / (sum.tp + sum.fp)) * 100 : 0;
+    sum.recall = sum.tp + sum.fn > 0 ? (sum.tp / (sum.tp + sum.fn)) * 100 : 0;
+    sum.f1 = sum.precision + sum.recall > 0 ? 2 * ((sum.precision * sum.recall) / (sum.precision + sum.recall)) / 100 : 0;
+
+    analyzedData.sort((a, b) => b.score - a.score);
+
+    setSummary(sum);
+    setResults(analyzedData);
+    setTypologyBreakdown(typologyCounts);
+  }, []);
+
   const processData = (data) => {
     setTimeout(() => {
-      const analyzedData = data.map(row => analyzeTransaction(row));
-      
-      const sum = {
-        total: analyzedData.length,
-        critical: 0,
-        high: 0,
-        medium: 0,
-        low: 0,
-        totalValue: 0,
-        tp: 0,
-        fp: 0,
-        fn: 0,
-        tn: 0,
-      };
-      
-      analyzedData.forEach(tx => {
-        sum[tx.risk_level.toLowerCase()]++;
-        sum.totalValue += tx.value;
-
-        const predictedHigh = tx.risk_level === 'CRITICAL' || tx.risk_level === 'HIGH';
-        const actualHigh = tx.is_malicious_ground_truth;
-        
-        if (predictedHigh && actualHigh) sum.tp++;
-        else if (predictedHigh && !actualHigh) sum.fp++;
-        else if (!predictedHigh && actualHigh) sum.fn++;
-        else sum.tn++;
-      });
-      
-      sum.accuracy = sum.total ? ((sum.tp + sum.tn) / sum.total) * 100 : 0;
-      sum.precision = sum.tp + sum.fp > 0 ? (sum.tp / (sum.tp + sum.fp)) * 100 : 0;
-      sum.recall = sum.tp + sum.fn > 0 ? (sum.tp / (sum.tp + sum.fn)) * 100 : 0;
-      sum.f1 = sum.precision + sum.recall > 0 ? 2 * ((sum.precision * sum.recall) / (sum.precision + sum.recall)) / 100 : 0;
-      
-      analyzedData.sort((a, b) => b.score - a.score);
-      
-      setSummary(sum);
-      setResults(analyzedData);
+      setRawRecords(data);
+      runAnalysis(data, sensitivityMultiplier);
       setAppState('RESULTS');
       setCurrentPage(1);
       setSearchQuery('');
       setRiskFilter('ALL');
-    }, 1800); 
+      setTypologyFilter('ALL');
+    }, 1600);
+  };
+
+  // Recalibrate immediately when sensitivity mode changes
+  const handleSensitivityChange = (mode) => {
+    setSensitivityMode(mode);
+    let mult = 1.0;
+    if (mode === 'STRICT') mult = 1.25;
+    if (mode === 'PERMISSIVE') mult = 0.85;
+    if (rawRecords.length > 0) {
+      runAnalysis(rawRecords, mult);
+    }
   };
 
   const onDrop = useCallback((e) => {
@@ -122,24 +157,39 @@ function App() {
 
   const resetApp = () => {
     setAppState('UPLOAD');
+    setRawRecords([]);
     setResults([]);
     setSummary(null);
+    setTypologyBreakdown({});
   };
+
+  // Available Typologies for dropdown filter
+  const availableTypologies = useMemo(() => {
+    const set = new Set();
+    results.forEach(tx => {
+      if (tx.primary_typology && tx.primary_typology !== 'Standard Low Risk') {
+        set.add(tx.primary_typology);
+      }
+    });
+    return Array.from(set);
+  }, [results]);
 
   // Filter & Search Logic
   const filteredResults = useMemo(() => {
     return results.filter(tx => {
       const matchesRisk = riskFilter === 'ALL' || tx.risk_level === riskFilter;
+      const matchesTypology = typologyFilter === 'ALL' || tx.primary_typology === typologyFilter;
       const q = searchQuery.toLowerCase().trim();
       const matchesSearch = !q || 
         tx.tx_hash.toLowerCase().includes(q) ||
         tx.from.toLowerCase().includes(q) ||
         tx.to.toLowerCase().includes(q) ||
         tx.token.toLowerCase().includes(q) ||
-        tx.interaction.toLowerCase().includes(q);
-      return matchesRisk && matchesSearch;
+        tx.interaction.toLowerCase().includes(q) ||
+        tx.primary_typology.toLowerCase().includes(q);
+      return matchesRisk && matchesTypology && matchesSearch;
     });
-  }, [results, riskFilter, searchQuery]);
+  }, [results, riskFilter, typologyFilter, searchQuery]);
 
   const totalPages = Math.ceil(filteredResults.length / PAGE_SIZE) || 1;
   const paginatedResults = useMemo(() => {
@@ -152,15 +202,19 @@ function App() {
     const exportData = results.map(tx => ({
       'Transaction Hash': tx.tx_hash,
       'Timestamp': tx.date,
-      'From': tx.from,
-      'To': tx.to,
+      'From Address': tx.from,
+      'To Address': tx.to,
       'Amount': tx.value,
       'Asset': tx.token,
+      'Platform': tx.platform,
       'Interaction Type': tx.interaction,
       'Anomaly Index': tx.score,
       'Compliance Tier': tx.risk_level,
+      'Primary Typology': tx.primary_typology,
+      'Triggered AML Signals': tx.signals.map(s => s.label).join('; '),
       'Path Complexity Score': tx.risk_breakdown?.path_complexity || 0,
-      'Compliance Risk Score': tx.risk_breakdown?.compliance_risk || 0
+      'Compliance Risk Score': tx.risk_breakdown?.compliance_risk || 0,
+      'Behavioral Anomaly Index': tx.risk_breakdown?.behavioral_anomaly || 0
     }));
 
     const csvStr = Papa.unparse(exportData);
@@ -174,11 +228,20 @@ function App() {
     document.body.removeChild(link);
   };
 
+  const getTypologyClass = (typology) => {
+    if (typology.includes('Sanctions')) return 'typology-sanctions';
+    if (typology.includes('Mixer')) return 'typology-mixer';
+    if (typology.includes('Structuring')) return 'typology-structuring';
+    if (typology.includes('Mule') || typology.includes('Pass-Through')) return 'typology-mule';
+    if (typology.includes('Velocity') || typology.includes('Burst')) return 'typology-velocity';
+    return 'typology-clean';
+  };
+
   return (
     <div className="app-container">
       <header className="header fade-in">
         <h1>Fraud Sentinel</h1>
-        <p>Private Wealth Ledger Analysis & Compliance</p>
+        <p>Private Wealth Ledger Analysis &amp; Compliance</p>
         <div style={{ display: 'flex', gap: '0.5rem', position: 'absolute', right: '2rem', top: '2rem' }}>
           <button 
             className="info-btn" 
@@ -244,13 +307,53 @@ function App() {
           <div className="spinner"></div>
           <h2>Evaluating Transactions</h2>
           <p style={{ color: 'var(--text-secondary)', marginTop: '0.5rem', fontStyle: 'italic' }}>
-            Cross-referencing bespoke compliance heuristics...
+            Running temporal graph indexing &amp; selective state-space compliance filters...
           </p>
         </div>
       )}
 
       {appState === 'RESULTS' && summary && (
         <div className="fade-in">
+          {/* Sensitivity Calibration Controller */}
+          <div className="glass-panel sensitivity-card">
+            <div className="sensitivity-label-group">
+              <Sliders size={18} style={{ color: 'var(--accent-gold)' }} />
+              <div>
+                <div className="sensitivity-title">Detection Sensitivity Calibration</div>
+                <div className="sensitivity-desc">
+                  Dynamically adjust heuristic threshold weights across all ledger records
+                </div>
+              </div>
+            </div>
+
+            <div className="sensitivity-controls">
+              <div className="sensitivity-btn-group">
+                <button 
+                  className={`sensitivity-btn ${sensitivityMode === 'PERMISSIVE' ? 'active' : ''}`}
+                  onClick={() => handleSensitivityChange('PERMISSIVE')}
+                >
+                  Permissive (0.85x)
+                </button>
+                <button 
+                  className={`sensitivity-btn ${sensitivityMode === 'BALANCED' ? 'active' : ''}`}
+                  onClick={() => handleSensitivityChange('BALANCED')}
+                >
+                  Balanced (1.0x)
+                </button>
+                <button 
+                  className={`sensitivity-btn ${sensitivityMode === 'STRICT' ? 'active' : ''}`}
+                  onClick={() => handleSensitivityChange('STRICT')}
+                >
+                  Strict (1.25x)
+                </button>
+              </div>
+              <span className="sensitivity-multiplier-badge" title="Dynamic Threshold Multiplier">
+                {sensitivityMultiplier.toFixed(2)}x
+              </span>
+            </div>
+          </div>
+
+          {/* Metric Summary Cards */}
           <div className="summary-cards">
             <div className="glass-panel card highlight">
               <h3>Capital Processed</h3>
@@ -322,6 +425,26 @@ function App() {
                 <span>Low ({summary.low})</span>
               </div>
             </div>
+
+            {/* Top Typologies Summary Mini-Cards */}
+            <div className="typologies-grid">
+              <div className="typology-stat-card">
+                <span className="typology-stat-title">Structuring Events</span>
+                <span className="typology-stat-val">{typologyBreakdown['Structuring (Smurfing)'] || 0}</span>
+              </div>
+              <div className="typology-stat-card">
+                <span className="typology-stat-title">Rapid Mule Dispersals</span>
+                <span className="typology-stat-val">{typologyBreakdown['Rapid Mule Pass-Through'] || 0}</span>
+              </div>
+              <div className="typology-stat-card">
+                <span className="typology-stat-title">Mixer / Obfuscation</span>
+                <span className="typology-stat-val">{typologyBreakdown['Mixer Obfuscation'] || 0}</span>
+              </div>
+              <div className="typology-stat-card">
+                <span className="typology-stat-title">Direct Sanctions</span>
+                <span className="typology-stat-val">{typologyBreakdown['Sanctions Direct'] || 0}</span>
+              </div>
+            </div>
           </div>
 
           {/* Table Toolbar */}
@@ -331,7 +454,7 @@ function App() {
                 <Search size={16} className="search-icon" />
                 <input 
                   type="text" 
-                  placeholder="Search by hash, origin, destination..."
+                  placeholder="Search by hash, origin, destination, typology..."
                   value={searchQuery}
                   onChange={(e) => {
                     setSearchQuery(e.target.value);
@@ -340,6 +463,7 @@ function App() {
                 />
               </div>
 
+              {/* Risk Tier Filter Tabs */}
               <div className="filter-tabs">
                 {['ALL', 'CRITICAL', 'HIGH', 'MEDIUM', 'LOW'].map(tier => (
                   <button 
@@ -354,6 +478,35 @@ function App() {
                   </button>
                 ))}
               </div>
+
+              {/* Typology Dropdown Filter */}
+              {availableTypologies.length > 0 && (
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                  <Filter size={14} style={{ color: 'var(--text-secondary)' }} />
+                  <select
+                    value={typologyFilter}
+                    onChange={(e) => {
+                      setTypologyFilter(e.target.value);
+                      setCurrentPage(1);
+                    }}
+                    style={{
+                      padding: '0.45rem 0.75rem',
+                      fontFamily: 'Lora, serif',
+                      fontSize: '0.8rem',
+                      background: 'var(--surface-color)',
+                      border: '1px solid var(--border-color)',
+                      borderRadius: '2px',
+                      color: 'var(--text-primary)',
+                      outline: 'none'
+                    }}
+                  >
+                    <option value="ALL">All Typologies</option>
+                    {availableTypologies.map(typ => (
+                      <option key={typ} value={typ}>{typ}</option>
+                    ))}
+                  </select>
+                </div>
+              )}
             </div>
 
             <button className="btn btn-secondary" onClick={exportReport}>
@@ -368,7 +521,7 @@ function App() {
                 <tr>
                   <th>Compliance Tier</th>
                   <th>Index</th>
-                  <th>Identifier</th>
+                  <th>Primary AML Signal</th>
                   <th>Origin</th>
                   <th>Destination</th>
                   <th>Amount</th>
@@ -390,7 +543,16 @@ function App() {
                         </span>
                       </td>
                       <td style={{ fontWeight: 600, color: 'var(--text-secondary)' }}>{tx.score.toFixed(1)}</td>
-                      <td style={{ fontFamily: 'monospace', fontSize: '0.9em', letterSpacing: '0.05em' }}>{tx.tx_hash.substring(0, 10)}...</td>
+                      <td>
+                        <span className={`typology-badge ${getTypologyClass(tx.primary_typology)}`}>
+                          {tx.primary_typology}
+                        </span>
+                        {tx.signals.length > 1 && (
+                          <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginLeft: '0.4rem' }}>
+                            +{tx.signals.length - 1}
+                          </span>
+                        )}
+                      </td>
                       <td style={{ fontFamily: 'monospace', fontSize: '0.9em' }}>{tx.from.substring(0, 10)}...</td>
                       <td style={{ fontFamily: 'monospace', fontSize: '0.9em' }}>{tx.to.substring(0, 10)}...</td>
                       <td style={{ fontWeight: 500 }}>{tx.value.toLocaleString(undefined, {maximumFractionDigits: 2})} {tx.token}</td>
@@ -498,7 +660,7 @@ function App() {
             <button className="modal-close" onClick={() => setShowModelDetailsModal(false)}>
               <X size={24} />
             </button>
-            <h2>Model Architecture & Training</h2>
+            <h2>Model Architecture &amp; Training</h2>
             <p style={{ color: 'var(--text-secondary)', marginBottom: '1.5rem' }}>
               The underlying deep learning compliance model has been extensively trained to minimize false positives in high-net-worth transactional flows.
             </p>
@@ -540,7 +702,7 @@ function App() {
         </div>
       )}
 
-      {/* Transaction Details Modal & Risk Inspector */}
+      {/* Transaction Details Modal & Advanced Inspector */}
       {selectedTx && (
         <div className="modal-backdrop" onClick={() => setSelectedTx(null)}>
           <div className="modal-content" onClick={e => e.stopPropagation()}>
@@ -555,9 +717,58 @@ function App() {
               <span style={{ fontWeight: 600, color: 'var(--text-secondary)' }}>
                 Anomaly Index: {selectedTx.score.toFixed(2)} / 100
               </span>
+              <span className={`typology-badge ${getTypologyClass(selectedTx.primary_typology)}`}>
+                {selectedTx.primary_typology}
+              </span>
             </div>
 
-            {/* Risk Decomposition Meter List */}
+            {/* Visual Entity Flow Diagram */}
+            <div className="entity-flow-container">
+              <div className="entity-flow-title">Transactional Entity Flow &amp; Gateway</div>
+              <div className="entity-flow-nodes">
+                <div className="flow-node">
+                  <div className="flow-node-label">Origin Entity</div>
+                  <div className="flow-node-address">{selectedTx.from}</div>
+                </div>
+                <div className="flow-arrow">
+                  <span className="flow-amount-pill">
+                    {selectedTx.value.toLocaleString(undefined, {maximumFractionDigits: 2})} {selectedTx.token}
+                  </span>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.2rem' }}>
+                    <span style={{ textTransform: 'uppercase', fontSize: '0.7rem' }}>{selectedTx.interaction}</span>
+                    <ArrowRight size={14} />
+                  </div>
+                </div>
+                <div className="flow-node">
+                  <div className="flow-node-label">Destination Entity</div>
+                  <div className="flow-node-address">{selectedTx.to}</div>
+                </div>
+              </div>
+            </div>
+
+            {/* Triggered Compliance Signals & Typologies */}
+            {selectedTx.signals && selectedTx.signals.length > 0 && (
+              <div style={{ margin: '1.25rem 0' }}>
+                <h4 style={{ fontSize: '0.85rem', textTransform: 'uppercase', color: 'var(--accent-color)', marginBottom: '0.5rem', letterSpacing: '0.05em' }}>
+                  Triggered AML Heuristic Signals ({selectedTx.signals.length})
+                </h4>
+                <div className="signals-list">
+                  {selectedTx.signals.map((sig, i) => (
+                    <div key={i} className="signal-card">
+                      <div className="signal-card-header">
+                        <span className="signal-card-title">{sig.label}</span>
+                        <span className={`badge risk-${sig.severity}`} style={{ fontSize: '0.65rem', padding: '0.15rem 0.5rem' }}>
+                          +{sig.penalty} pts ({sig.severity})
+                        </span>
+                      </div>
+                      <div className="signal-card-desc">{sig.reason}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Risk Decomposition Progress Meters */}
             {selectedTx.risk_breakdown && (
               <div style={{ margin: '1.25rem 0', padding: '1rem', background: 'var(--bg-color)', border: '1px solid var(--border-color)', borderRadius: '4px' }}>
                 <h4 style={{ fontSize: '0.85rem', textTransform: 'uppercase', color: 'var(--accent-color)', marginBottom: '0.75rem', letterSpacing: '0.05em' }}>
@@ -604,21 +815,30 @@ function App() {
               </div>
             )}
 
+            {/* Full Transaction Metadata */}
             <dl className="details-grid">
-              <dt>Hash</dt>
+              <dt>Transaction Hash</dt>
               <dd>{selectedTx.tx_hash}</dd>
-              <dt>Date</dt>
+              <dt>Execution Date</dt>
               <dd>{new Date(selectedTx.date).toLocaleString()}</dd>
+              <dt>Platform Gateway</dt>
+              <dd>{selectedTx.platform}</dd>
               <dt>Origin (From)</dt>
               <dd>{selectedTx.from}</dd>
               <dt>Destination (To)</dt>
               <dd>{selectedTx.to}</dd>
               <dt>Amount</dt>
               <dd>{selectedTx.value.toLocaleString(undefined, {maximumFractionDigits: 2})} {selectedTx.token}</dd>
-              <dt>Asset</dt>
+              <dt>Asset Type</dt>
               <dd>{selectedTx.token}</dd>
               <dt>Mechanism</dt>
               <dd style={{ textTransform: 'capitalize' }}>{selectedTx.interaction}</dd>
+              <dt>Entity Network Activity</dt>
+              <dd>
+                {selectedTx.entity_context ? (
+                  `${selectedTx.entity_context.from_out_count} outbound transfers (${selectedTx.entity_context.from_destinations} distinct destinations)`
+                ) : 'N/A'}
+              </dd>
             </dl>
           </div>
         </div>
