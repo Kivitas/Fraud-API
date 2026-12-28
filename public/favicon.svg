@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
-    <linearGradient id="aegis-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#47bfff" />
-      <stop offset="100%" stop-color="#863bff" />
+    <linearGradient id="sentinel-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d4be7a" />
+      <stop offset="100%" stop-color="#9e8440" />
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="16" fill="#0f0f1a" />
-  <path d="M 32 10 L 48 18 V 32 C 48 43 38 51 32 54 C 26 51 16 43 16 32 V 18 Z" fill="none" stroke="url(#aegis-grad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-  <path d="M 24 26 L 32 38 L 40 26" fill="none" stroke="url(#aegis-grad)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <rect width="64" height="64" rx="12" fill="#0d2818" />
+  <path d="M 32 9 L 49 17 V 32 C 49 44 39 52 32 55 C 25 52 15 44 15 32 V 17 Z" fill="none" stroke="url(#sentinel-grad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M 24 32 L 30 38 L 41 25" fill="none" stroke="url(#sentinel-grad)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

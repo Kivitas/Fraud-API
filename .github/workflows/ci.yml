@@ -5,21 +5,48 @@ on:
     branches: ["**"]
   pull_request:
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  build:
+  verify:
+    name: Verify, Test & Build (Node 22)
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - name: Checkout
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Node.js
+      - name: Set up Node.js 22 LTS
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: "npm"
 
-      - name: Install dependencies
+      - name: Install dependencies (clean lockfile)
         run: npm ci
 
-      - name: Build application
+      - name: Verify screening list integrity (offline SHA-256 & schema)
+        run: node scripts/update-ofac-list.mjs --verify
+
+      - name: Lint source, CLI, and tests
+        run: npm run lint
+
+      - name: Typecheck with TypeScript
+        run: npm run typecheck
+
+      - name: Run unit & property tests with coverage
+        run: npm run test:coverage
+
+      - name: Build production static bundle
         run: npm run build
+
+      - name: Smoke-test built Web Worker bundle
+        run: node scripts/verify-worker-bundle.mjs
+
+      - name: Audit npm dependencies (high & critical)
+        run: npm audit --audit-level=high

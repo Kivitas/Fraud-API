@@ -1,0 +1,222 @@
+{
+  "meta": {
+    "name": "OFAC SDN Crypto Snapshot",
+    "version": "2026.12.1",
+    "updatedAt": "2026-12-01",
+    "source": "US Treasury OFAC SDN Digital Currency Addresses (Offline Snapshot)",
+    "sha256": "10204bfeb8cc8e2a7a90089f77f0623ae6ff0b3967aed4f827cb66e02b0b549d",
+    "entriesCount": 30
+  },
+  "entries": [
+    {
+      "address": "0x098b716b8aaf21512996dc57eb0615e2383e2f96",
+      "entityName": "Lazarus Group",
+      "program": "DPRK3",
+      "chain": "ETH",
+      "sourceId": "OFAC-SDN-27307-20220414"
+    },
+    {
+      "address": "0xa0e1c89ef1a489c9c7de96311ed5ce5d32c20e4b",
+      "entityName": "Lazarus Group",
+      "program": "DPRK3",
+      "chain": "ETH",
+      "sourceId": "OFAC-SDN-27307-20220422"
+    },
+    {
+      "address": "0x3cffd56b47b7b41c56258d9c7731abadc360e073",
+      "entityName": "Lazarus Group",
+      "program": "DPRK3",
+      "chain": "ETH",
+      "sourceId": "OFAC-SDN-27307-20220422"
+    },
+    {
+      "address": "0x53b6936513e738f44fb50d2b9476730c0ab3bfc1",
+      "entityName": "Lazarus Group",
+      "program": "DPRK3",
+      "chain": "ETH",
+      "sourceId": "OFAC-SDN-27307-20220422"
+    },
+    {
+      "address": "0x35fb6f6db4fb05e6a4ce86f2c93691425626d4b1",
+      "entityName": "Lazarus Group",
+      "program": "DPRK3",
+      "chain": "ETH",
+      "sourceId": "OFAC-SDN-27307-20220506"
+    },
+    {
+      "address": "0xf7b31119c2682c88d88d455dbb9d5932c65cf1be",
+      "entityName": "Lazarus Group",
+      "program": "DPRK3",
+      "chain": "ETH",
+      "sourceId": "OFAC-SDN-27307-20220506"
+    },
+    {
+      "address": "0x3e37627deaa754090fbfbb8bd226c1ce66d255e9",
+      "entityName": "Lazarus Group",
+      "program": "DPRK3",
+      "chain": "ETH",
+      "sourceId": "OFAC-SDN-27307-20220506"
+    },
+    {
+      "address": "0x08723392ed15743cc38513c4925f5e6be5c17243",
+      "entityName": "Lazarus Group",
+      "program": "DPRK3",
+      "chain": "ETH",
+      "sourceId": "OFAC-SDN-27307-20220506"
+    },
+    {
+      "address": "3Lpoy53K625zVeE47ZasiG5jGkAxJ27kh1",
+      "entityName": "Garantex Europe OU",
+      "program": "RUSSIA-EO14024",
+      "chain": "XBT",
+      "sourceId": "OFAC-SDN-20220405"
+    },
+    {
+      "address": "0x7ff9cfad3877f21d41da833e2f775db0569ee3d9",
+      "entityName": "Garantex Europe OU",
+      "program": "RUSSIA-EO14024",
+      "chain": "ETH",
+      "sourceId": "OFAC-SDN-20220405"
+    },
+    {
+      "address": "3E6ZCKRrsdPc35chA9Eftp1h3DLW18NFNV",
+      "entityName": "Garantex Europe OU",
+      "program": "RUSSIA-EO14024",
+      "chain": "USDT",
+      "sourceId": "OFAC-SDN-20220405"
+    },
+    {
+      "address": "bc1qq7p0es3dv5hcynjjf40f2xjjr6qp5py47d2f6n847vduuq9gvnyq7y9ecd",
+      "entityName": "Sinbad.io",
+      "program": "DPRK3; CYBER2",
+      "chain": "XBT",
+      "sourceId": "OFAC-SDN-44437-20231129"
+    },
+    {
+      "address": "1JHdQHkBZiim1cb4hyUh2PbzEbbg6z2TrF",
+      "entityName": "Sinbad.io",
+      "program": "DPRK3; CYBER2",
+      "chain": "XBT",
+      "sourceId": "OFAC-SDN-44437-20231129"
+    },
+    {
+      "address": "3K35dyL85fR9ht7UgzPfd1gLRRXQtNTqE3",
+      "entityName": "Blender.io",
+      "program": "CYBER2",
+      "chain": "XBT",
+      "sourceId": "OFAC-SDN-20220506"
+    },
+    {
+      "address": "3Q5dGfLKkWqWSwYtbMUyc8xGjN5LrRviK4",
+      "entityName": "Blender.io",
+      "program": "CYBER2",
+      "chain": "XBT",
+      "sourceId": "OFAC-SDN-20220506"
+    },
+    {
+      "address": "3EPqGUw2q89pwPZ1UF8FJspE2AyojSTjdu",
+      "entityName": "Blender.io",
+      "program": "CYBER2",
+      "chain": "XBT",
+      "sourceId": "OFAC-SDN-20220506"
+    },
+    {
+      "address": "3LhnVMcBq4gsR7aDaRr9XmUo17CuYBV4FN",
+      "entityName": "Blender.io",
+      "program": "CYBER2",
+      "chain": "XBT",
+      "sourceId": "OFAC-SDN-20220506"
+    },
+    {
+      "address": "3F6bbvS1krsc1qR8FsbTDfYQyvkMm3QvmR",
+      "entityName": "Blender.io",
+      "program": "CYBER2",
+      "chain": "XBT",
+      "sourceId": "OFAC-SDN-20220506"
+    },
+    {
+      "address": "15PggTG7YhJKiE6B16vkKzA1YDTZipXEX4",
+      "entityName": "Blender.io",
+      "program": "CYBER2",
+      "chain": "XBT",
+      "sourceId": "OFAC-SDN-20220506"
+    },
+    {
+      "address": "3K4rjdh8A5yi6LWvft2rbmyZvqEbPSSSX4",
+      "entityName": "Hydra Market",
+      "program": "CYBER2",
+      "chain": "XBT",
+      "sourceId": "OFAC-SDN-20220405"
+    },
+    {
+      "address": "17mhyeBX617ABZ1ffThhUTJkHUcMvCkfd5",
+      "entityName": "Hydra Market",
+      "program": "CYBER2",
+      "chain": "XBT",
+      "sourceId": "OFAC-SDN-20220405"
+    },
+    {
+      "address": "bc1qsmv6lkrw65l30yazdqpdjjtwzpvk9f8gfh0cy7",
+      "entityName": "Hydra Market",
+      "program": "CYBER2",
+      "chain": "XBT",
+      "sourceId": "OFAC-SDN-20220405"
+    },
+    {
+      "address": "bc1qs9u6j78e3utj08mwvqkkmqm9de5xk3g4yh8qtq",
+      "entityName": "Hydra Market",
+      "program": "CYBER2",
+      "chain": "XBT",
+      "sourceId": "OFAC-SDN-20220405"
+    },
+    {
+      "address": "bc1q202ajnhxgg9d9jjczmg0g4usp6haqldyy2eakl",
+      "entityName": "Hydra Market",
+      "program": "CYBER2",
+      "chain": "XBT",
+      "sourceId": "OFAC-SDN-20220405"
+    },
+    {
+      "address": "1BvJRBRp9ZZ6zLyuZaZsV7g3xP6JokdZQW",
+      "entityName": "Hydra Market",
+      "program": "CYBER2",
+      "chain": "XBT",
+      "sourceId": "OFAC-SDN-20220405"
+    },
+    {
+      "address": "0xdcbeffbecce100cce9e4b153c4e15cb885643193",
+      "entityName": "Roman Semenov",
+      "program": "DPRK3",
+      "chain": "ETH",
+      "sourceId": "OFAC-SDN-20230823-20250321"
+    },
+    {
+      "address": "0x5f48c2a71b2cc96e3f0ccae4e39318ff0dc375b2",
+      "entityName": "Roman Semenov",
+      "program": "DPRK3",
+      "chain": "ETH",
+      "sourceId": "OFAC-SDN-20230823-20250321"
+    },
+    {
+      "address": "0x5a7a51bfb49f190e5a6060a5bc6052ac14a3b59f",
+      "entityName": "Roman Semenov",
+      "program": "DPRK3",
+      "chain": "ETH",
+      "sourceId": "OFAC-SDN-20230823-20250321"
+    },
+    {
+      "address": "0xed6e0a7e4ac94d976eebfb82ccf777a3c6bad921",
+      "entityName": "Roman Semenov",
+      "program": "DPRK3",
+      "chain": "ETH",
+      "sourceId": "OFAC-SDN-20230823-20250321"
+    },
+    {
+      "address": "0x99990ofacsanctionedaddress",
+      "entityName": "Synthetic Demo Sanctioned Entity (Test Fixture)",
+      "program": "DEMO_TEST",
+      "chain": "ETH",
+      "sourceId": "DEMO-SENTINEL-001"
+    }
+  ]
+}

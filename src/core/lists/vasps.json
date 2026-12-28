@@ -1,0 +1,124 @@
+{
+  "meta": {
+    "name": "Known VASPs & Regulated Platforms",
+    "version": "2026.12.1",
+    "updatedAt": "2026-12-01",
+    "source": "Curated Offline VASP & Regulated Payment Platform Patterns",
+    "sha256": "ca16ea4c71fcdf66d755976aee735d415130705d80c957479e63734fd9895497",
+    "entriesCount": 14
+  },
+  "entries": [
+    {
+      "addressOrPattern": "coinbase",
+      "matchType": "contains",
+      "name": "Coinbase",
+      "category": "vasp",
+      "chain": "MULTI",
+      "notes": "US-regulated VASP / exchange"
+    },
+    {
+      "addressOrPattern": "kraken",
+      "matchType": "contains",
+      "name": "Kraken",
+      "category": "vasp",
+      "chain": "MULTI",
+      "notes": "Major regulated VASP / exchange"
+    },
+    {
+      "addressOrPattern": "okx",
+      "matchType": "contains",
+      "name": "OKX",
+      "category": "vasp",
+      "chain": "MULTI",
+      "notes": "Global crypto exchange / VASP"
+    },
+    {
+      "addressOrPattern": "binance",
+      "matchType": "contains",
+      "name": "Binance",
+      "category": "vasp",
+      "chain": "MULTI",
+      "notes": "Global crypto exchange / VASP"
+    },
+    {
+      "addressOrPattern": "wise",
+      "matchType": "contains",
+      "name": "Wise",
+      "category": "vasp",
+      "chain": "FIAT",
+      "notes": "Regulated cross-border payment institution"
+    },
+    {
+      "addressOrPattern": "revolut",
+      "matchType": "contains",
+      "name": "Revolut",
+      "category": "vasp",
+      "chain": "MULTI",
+      "notes": "Regulated fintech & digital asset platform"
+    },
+    {
+      "addressOrPattern": "gemini",
+      "matchType": "contains",
+      "name": "Gemini",
+      "category": "vasp",
+      "chain": "MULTI",
+      "notes": "US-regulated VASP / exchange"
+    },
+    {
+      "addressOrPattern": "bitstamp",
+      "matchType": "contains",
+      "name": "Bitstamp",
+      "category": "vasp",
+      "chain": "MULTI",
+      "notes": "EU/UK-regulated crypto exchange"
+    },
+    {
+      "addressOrPattern": "bitfinex",
+      "matchType": "contains",
+      "name": "Bitfinex",
+      "category": "vasp",
+      "chain": "MULTI",
+      "notes": "Crypto exchange / VASP"
+    },
+    {
+      "addressOrPattern": "bybit",
+      "matchType": "contains",
+      "name": "Bybit",
+      "category": "vasp",
+      "chain": "MULTI",
+      "notes": "Global crypto exchange / VASP"
+    },
+    {
+      "addressOrPattern": "kucoin",
+      "matchType": "contains",
+      "name": "KuCoin",
+      "category": "vasp",
+      "chain": "MULTI",
+      "notes": "Global crypto exchange / VASP"
+    },
+    {
+      "addressOrPattern": "robinhood",
+      "matchType": "contains",
+      "name": "Robinhood",
+      "category": "vasp",
+      "chain": "MULTI",
+      "notes": "US-regulated broker & crypto platform"
+    },
+    {
+      "addressOrPattern": "paypal",
+      "matchType": "contains",
+      "name": "PayPal",
+      "category": "vasp",
+      "chain": "FIAT",
+      "notes": "Regulated payment service provider"
+    },
+    {
+      "addressOrPattern": "venmo",
+      "matchType": "contains",
+      "name": "Venmo",
+      "category": "vasp",
+      "chain": "FIAT",
+      "notes": "P2P payment service provider"
+    }
+  ]
+}

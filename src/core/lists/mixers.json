@@ -1,0 +1,124 @@
+{
+  "meta": {
+    "name": "Known Mixers & CoinJoin Indicators",
+    "version": "2026.12.1",
+    "updatedAt": "2026-12-01",
+    "source": "Curated Public On-Chain Labels & FATF Obfuscation Indicators (Note: OFAC delisted Tornado Cash on 2025-03-21; mixer exposure maps to R03 obfuscation risk, not automatic R01 sanctions hit)",
+    "sha256": "b8bafc50051994e76745a8344a069d6e94bf9973de8e8cbde86189b47571eb35",
+    "entriesCount": 14
+  },
+  "entries": [
+    {
+      "addressOrPattern": "0x12d66f87a04a9e220743712ce6d9bb1b5616b8fc",
+      "matchType": "exact",
+      "name": "Tornado Cash: 0.1 ETH Pool",
+      "category": "mixer",
+      "chain": "ETH",
+      "notes": "OFAC delisted Tornado Cash immutable smart contracts on 2025-03-21; scored as FATF obfuscation risk (R03), not an automatic OFAC SDN hit (R01)."
+    },
+    {
+      "addressOrPattern": "0x47ce0c6ed5b0ce3d3a51fdb1c52dc66a7c3c2936",
+      "matchType": "exact",
+      "name": "Tornado Cash: 1 ETH Pool",
+      "category": "mixer",
+      "chain": "ETH",
+      "notes": "OFAC delisted Tornado Cash immutable smart contracts on 2025-03-21; scored as FATF obfuscation risk (R03), not an automatic OFAC SDN hit (R01)."
+    },
+    {
+      "addressOrPattern": "0x910cbd523d972eb0a6f4cae4618ad62622b39dbf",
+      "matchType": "exact",
+      "name": "Tornado Cash: 10 ETH Pool",
+      "category": "mixer",
+      "chain": "ETH",
+      "notes": "OFAC delisted Tornado Cash immutable smart contracts on 2025-03-21; scored as FATF obfuscation risk (R03), not an automatic OFAC SDN hit (R01)."
+    },
+    {
+      "addressOrPattern": "0xa160cdab225685da1d56aa342ad8841c3b53f291",
+      "matchType": "exact",
+      "name": "Tornado Cash: 100 ETH Pool",
+      "category": "mixer",
+      "chain": "ETH",
+      "notes": "OFAC delisted Tornado Cash immutable smart contracts on 2025-03-21; scored as FATF obfuscation risk (R03), not an automatic OFAC SDN hit (R01)."
+    },
+    {
+      "addressOrPattern": "tornado",
+      "matchType": "contains",
+      "name": "Tornado Cash",
+      "category": "mixer",
+      "chain": "ETH",
+      "notes": "Delisted by OFAC in March 2025; treated as high-risk privacy mixer exposure (R03) requiring EDD."
+    },
+    {
+      "addressOrPattern": "sinbad",
+      "matchType": "contains",
+      "name": "Sinbad.io",
+      "category": "mixer",
+      "chain": "BTC",
+      "notes": "Custodial mixing service (active OFAC DPRK3/CYBER2 addresses also tracked in ofac-sdn-crypto.json)."
+    },
+    {
+      "addressOrPattern": "chipmixer",
+      "matchType": "contains",
+      "name": "ChipMixer",
+      "category": "mixer",
+      "chain": "BTC",
+      "notes": "Seized Bitcoin mixing service (law enforcement action 2023)."
+    },
+    {
+      "addressOrPattern": "blender",
+      "matchType": "contains",
+      "name": "Blender.io",
+      "category": "mixer",
+      "chain": "BTC",
+      "notes": "Virtual currency mixer (active OFAC CYBER2 addresses also tracked in ofac-sdn-crypto.json)."
+    },
+    {
+      "addressOrPattern": "wasabi",
+      "matchType": "contains",
+      "name": "Wasabi Wallet CoinJoin",
+      "category": "mixer",
+      "chain": "BTC",
+      "notes": "CoinJoin privacy coordinator indicator; not sanctioned, reviewed as obfuscation risk (R03)."
+    },
+    {
+      "addressOrPattern": "joinmarket",
+      "matchType": "contains",
+      "name": "JoinMarket CoinJoin",
+      "category": "mixer",
+      "chain": "BTC",
+      "notes": "Peer-to-peer CoinJoin protocol indicator; not sanctioned, reviewed as obfuscation risk (R03)."
+    },
+    {
+      "addressOrPattern": "whirlpool",
+      "matchType": "contains",
+      "name": "Samourai Whirlpool",
+      "category": "mixer",
+      "chain": "BTC",
+      "notes": "CoinJoin mixing indicator."
+    },
+    {
+      "addressOrPattern": "railgun",
+      "matchType": "contains",
+      "name": "Railgun Privacy Pool",
+      "category": "mixer",
+      "chain": "ETH",
+      "notes": "Zero-knowledge privacy pool; EDD indicator."
+    },
+    {
+      "addressOrPattern": "bitcoin fog",
+      "matchType": "contains",
+      "name": "Bitcoin Fog",
+      "category": "mixer",
+      "chain": "BTC",
+      "notes": "Historical darknet Bitcoin mixer."
+    },
+    {
+      "addressOrPattern": "helix",
+      "matchType": "contains",
+      "name": "Helix Mixer",
+      "category": "mixer",
+      "chain": "BTC",
+      "notes": "Historical darknet Bitcoin tumbler."
+    }
+  ]
+}

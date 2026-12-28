@@ -2,12 +2,28 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <!--
+      Local / Dev Content Security Policy:
+      Blocks all third-party network egress (scripts, fonts, images, forms, external APIs).
+      Allows `ws://localhost:*` / `ws://127.0.0.1:*` only so local Vite HMR functions during development.
+      Production static hosts MUST also apply `public/_headers` (which tightens `connect-src` to `'none'`).
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self' ws://localhost:* ws://127.0.0.1:*; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'none';"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="Fraud Sentinel — zero-knowledge, client-side AML transaction monitoring, graph anomaly detection, and compliance case workspace."
+    />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Aegis Vertex</title>
+    <title>Fraud Sentinel — AML Compliance Workspace</title>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

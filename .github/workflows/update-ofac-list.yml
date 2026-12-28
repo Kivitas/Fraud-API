@@ -1,0 +1,82 @@
+name: Update OFAC SDN Crypto List
+
+on:
+  schedule:
+    # Weekly on Mondays at 06:00 UTC
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+    inputs:
+      preserve_demo_fixture:
+        description: "Preserve synthetic DEMO-SENTINEL-001 test fixture entry"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: update-ofac-list
+  cancel-in-progress: false
+
+jobs:
+  update-ofac:
+    name: Fetch & Verify OFAC SDN Snapshot
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22 LTS
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Fetch official US Treasury OFAC SDN digital currency addresses
+        env:
+          PRESERVE_DEMO_FIXTURE: ${{ inputs.preserve_demo_fixture == false && 'false' || 'true' }}
+        run: node scripts/update-ofac-list.mjs --fetch
+
+      - name: Verify updated screening list integrity
+        run: node scripts/update-ofac-list.mjs --verify
+
+      - name: Check for list changes
+        id: diff
+        run: |
+          if git diff --quiet src/core/lists/ofac-sdn-crypto.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No OFAC SDN digital currency list changes detected."
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+            git diff --stat src/core/lists/ofac-sdn-crypto.json
+          fi
+
+      - name: Run full test suite against updated list
+        if: steps.diff.outputs.changed == 'true'
+        run: npm test
+
+      - name: Open pull request with updated OFAC SDN snapshot
+        if: steps.diff.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: chore/update-ofac-sdn-list
+          delete-branch: true
+          commit-message: "chore(lists): update OFAC SDN crypto snapshot"
+          title: "chore(lists): update OFAC SDN crypto snapshot"
+          body: |
+            Automated weekly refresh of `src/core/lists/ofac-sdn-crypto.json` from the official US Treasury OFAC SDN XML feed.
+
+            ### Verification performed
+            - `node scripts/update-ofac-list.mjs --verify` passed (schema, uniqueness, `entriesCount`, canonical SHA-256).
+            - `npm test` passed against the refreshed snapshot.
+
+            Please review the diff and confirm no unexpected delistings or formatting anomalies occurred before merging.
+          labels:
+            - dependencies
+            - compliance-data

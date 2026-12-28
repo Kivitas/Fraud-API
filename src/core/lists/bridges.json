@@ -1,0 +1,124 @@
+{
+  "meta": {
+    "name": "Cross-Chain Bridge Directory",
+    "version": "2026.12.1",
+    "updatedAt": "2026-12-01",
+    "source": "Curated Public Cross-Chain Bridge Contracts & Protocol Labels (Offline Snapshot)",
+    "sha256": "36dafe3d67f1c8f91f98db4ec1a3e6b9e8be63579185ef2ff56139b98ad1fdb8",
+    "entriesCount": 16
+  },
+  "entries": [
+    {
+      "addressOrPattern": "0x98f3c9e6e3face36baad05fe09d375ef1464288b",
+      "matchType": "exact",
+      "name": "Wormhole Core Bridge (Ethereum)",
+      "category": "bridge",
+      "chain": "ETH"
+    },
+    {
+      "addressOrPattern": "0x8731d54e9d02c286767d56ac03e8037c07e01e98",
+      "matchType": "exact",
+      "name": "Stargate Router (LayerZero)",
+      "category": "bridge",
+      "chain": "ETH"
+    },
+    {
+      "addressOrPattern": "0x5c7bcd6e7de5423a257d81b442095a1a6ced35c5",
+      "matchType": "exact",
+      "name": "Across SpokePool V2 (Ethereum)",
+      "category": "bridge",
+      "chain": "ETH"
+    },
+    {
+      "addressOrPattern": "layerzero",
+      "matchType": "contains",
+      "name": "LayerZero",
+      "category": "bridge",
+      "chain": "MULTI"
+    },
+    {
+      "addressOrPattern": "stargate",
+      "matchType": "contains",
+      "name": "Stargate Finance",
+      "category": "bridge",
+      "chain": "MULTI"
+    },
+    {
+      "addressOrPattern": "wormhole",
+      "matchType": "contains",
+      "name": "Wormhole Bridge",
+      "category": "bridge",
+      "chain": "MULTI"
+    },
+    {
+      "addressOrPattern": "across",
+      "matchType": "contains",
+      "name": "Across Protocol",
+      "category": "bridge",
+      "chain": "MULTI"
+    },
+    {
+      "addressOrPattern": "hop",
+      "matchType": "contains",
+      "name": "Hop Protocol",
+      "category": "bridge",
+      "chain": "MULTI"
+    },
+    {
+      "addressOrPattern": "synapse",
+      "matchType": "contains",
+      "name": "Synapse Bridge",
+      "category": "bridge",
+      "chain": "MULTI"
+    },
+    {
+      "addressOrPattern": "multichain",
+      "matchType": "contains",
+      "name": "Multichain (AnySwap)",
+      "category": "bridge",
+      "chain": "MULTI"
+    },
+    {
+      "addressOrPattern": "anyswap",
+      "matchType": "contains",
+      "name": "AnySwap Bridge",
+      "category": "bridge",
+      "chain": "MULTI"
+    },
+    {
+      "addressOrPattern": "cbridge",
+      "matchType": "contains",
+      "name": "Celer cBridge",
+      "category": "bridge",
+      "chain": "MULTI"
+    },
+    {
+      "addressOrPattern": "debridge",
+      "matchType": "contains",
+      "name": "deBridge",
+      "category": "bridge",
+      "chain": "MULTI"
+    },
+    {
+      "addressOrPattern": "thorchain",
+      "matchType": "contains",
+      "name": "THORChain",
+      "category": "bridge",
+      "chain": "MULTI"
+    },
+    {
+      "addressOrPattern": "connext",
+      "matchType": "contains",
+      "name": "Connext Bridge",
+      "category": "bridge",
+      "chain": "MULTI"
+    },
+    {
+      "addressOrPattern": "orbiter",
+      "matchType": "contains",
+      "name": "Orbiter Finance",
+      "category": "bridge",
+      "chain": "MULTI"
+    }
+  ]
+}
